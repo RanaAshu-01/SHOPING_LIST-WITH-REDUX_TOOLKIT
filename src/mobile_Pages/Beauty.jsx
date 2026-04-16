@@ -1,32 +1,33 @@
 import { useContext, useEffect, useState } from 'react'
 import { CartContext } from '../context/CartContext'
 import Card from "../componets/common/TempCard";
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchProducts } from '../redux/slices/getProduct';
 
 const Beauty = () => {
 
-  const { products } = useContext(CartContext)
-  const [userShuffled, setUserShuffled] = useState([])
+  const products = useSelector((state) => state.products.items)
+  const dispatch = useDispatch()
+  
+
+  useEffect(() => {
+    dispatch(fetchProducts())
+  }, [dispatch])
 
 
   const beautyFilter = products.filter((item) => {
-
     const beautyCategory = ["beauty", "fragrances"]
-
     let matchbeauty = beautyCategory.includes(item.category)
-
     return matchbeauty
   })
 
-  useEffect(() => {
-    const Shuffled = beautyFilter.sort(() => 0.5 - Math.random());
-    setUserShuffled(Shuffled)
-  }, [])
+ 
 
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-5 mx-2 p-4 mt-15 md:mt-0">
-      {userShuffled.length > 0 ? (
-        userShuffled.map((elem) => (
+      {beautyFilter.length > 0 ? (
+        beautyFilter.map((elem) => (
           <Card
             key={elem.id}
             id={elem.id}

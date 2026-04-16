@@ -16,14 +16,14 @@ const App = () => {
     if (data) setUser(data);
   }, []);
 
+  
+
   return (
     <>
+      {loader && <Loader />}
       <ScrollToTop />
       <LogoutPopUp />
       <EditPopUp />
-
-      {loader && <Loader />}
-
       <AppRoutes />
       <ToastContainer position="top-right" autoClose={2000} />
     </>

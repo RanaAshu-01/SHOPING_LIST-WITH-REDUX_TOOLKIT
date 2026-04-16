@@ -1,10 +1,17 @@
-import { useContext } from 'react'
+import { useContext, useEffect } from 'react'
 import { CartContext } from '../context/CartContext'
 import Card from "../componets/common/TempCard";
 import HeroSection from '../componets/common/FashinHeroSection';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchProducts } from '../redux/slices/getProduct';
 
 const Fashion = () => {
-   const { products } = useContext(CartContext)
+   const  products  = useSelector((state) => state.products.items)
+   const dispatch = useDispatch()
+
+   useEffect(() => {
+    dispatch(fetchProducts())
+   },[dispatch])
 
     const fashionFilter = products.filter((item) => {
         const fashionCategories = ["mens-shoes", "mens-shirts", "mens-watches", "womens-watches", "sunglasses", "tops"]

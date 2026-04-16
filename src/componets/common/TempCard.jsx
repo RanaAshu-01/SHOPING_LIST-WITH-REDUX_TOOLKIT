@@ -2,18 +2,20 @@ import { useContext, useState } from "react";
 import { CartContext } from "../../context/CartContext";
 import { ShoppingCart } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import { addToCart } from "../../redux/slices/cartItems";
+import { useDispatch, useSelector } from "react-redux";
+
 
 
 const Card = ({ id, image, title, price, description }) => {
 
-  
 
 
-
-
-
-  const { addToCart, cartItems, user } = useContext(CartContext);
+  const { user } = useContext(CartContext);
+  const cartItems = useSelector((state) => state.cart.cartItems)
   const isCart = cartItems.some((item) => item.id === id);
+  const dispatch = useDispatch()
+
 
   const navigate = useNavigate()
 
@@ -58,7 +60,7 @@ const Card = ({ id, image, title, price, description }) => {
                 : "p-2 border border-gray-300 rounded hover:bg-gray-100 transition-all duration-200"
             }
             onClick={() => {
-              addToCart({ id, image, title, price });
+              dispatch(addToCart({ id, image, title, price, description, quantity: 1 }))
             }}
           >
             <Link

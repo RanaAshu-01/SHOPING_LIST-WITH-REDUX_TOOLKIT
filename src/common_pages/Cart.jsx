@@ -1,17 +1,21 @@
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Lottie from "lottie-react";
 import emptyCartAnimation from "../assets/animations/empty.json";
 import CountUp from "../componets/common/CountUp"
 import { Trash2, ShoppingCart, Flame } from "lucide-react";
-import { div } from "framer-motion/client";
+import { useDispatch, useSelector } from "react-redux";
+import { removeToCart, removeToLocalStore, increaseQty, decreaseQty } from "../redux/slices/cartItems";
 
 
 
 const CartPage = () => {
 
-  const { cartItems, increaseQty, decreaseQty, removeItem, user } = useContext(CartContext);
+  const { user } = useContext(CartContext);
+  const dispatch = useDispatch()
+  const cartItems = useSelector((state) => state.cart.cartItems)
+  const navigate = useNavigate()
 
 
   const totalAmount = cartItems.reduce(
@@ -27,29 +31,29 @@ const CartPage = () => {
 
 
       {cartItems.length === 0 ? (
-          <div className="flex flex-col w-full self-center items-center mt-14 md:mt-40 xl:mt-0">
+        <div className="flex flex-col w-full self-center items-center mt-14 md:mt-40 xl:mt-0">
 
-            <div className="w-full h-64 flex flex-col items-center justify-center">
-              <Lottie
-                animationData={emptyCartAnimation}
-                loop={true}
-                className="w-48 h-48 sm:w-80 sm:h-80"
-              />
+          <div className="w-full h-64 flex flex-col items-center justify-center">
+            <Lottie
+              animationData={emptyCartAnimation}
+              loop={true}
+              className="w-48 h-48 sm:w-80 sm:h-80"
+            />
 
-              <p
-                className="text-lg font-semibold mt-4 text-gray-700 flex items-center gap-2"
-              >
-                <ShoppingCart />  Your cart is empty!
-              </p>
-            </div>
-            <Link
-              to="/"
-              className="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition sm:mt-20"
+            <p
+              className="text-lg font-semibold mt-4 text-gray-700 flex items-center gap-2"
             >
-              Go Back to Home
-            </Link>
+              <ShoppingCart />  Your cart is empty!
+            </p>
+          </div>
+          <Link
+            to="/"
+            className="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition sm:mt-20"
+          >
+            Go Back to Home
+          </Link>
 
-          </div>) : (
+        </div>) : (
 
         <div className="pt-12 pb-2 rounded-md bg-white h-fit grid grid-cols-1 gap-6">
 
@@ -110,18 +114,18 @@ const CartPage = () => {
                       {/* Quantity */}
                       <div className="flex items-center bg-green-600 text-white rounded-lg overflow-hidden">
                         <button
-                          onClick={() => decreaseQty(item?.id)}
+                          onClick={() => dispatch(decreaseQty(item))}
                           className="1 text-sm px-3  py-1 font-bold"
                         >
                           −
                         </button>
 
                         <span className="text-xs py-1">
-                          {item?.quantity}
+                          {item.quantity}
                         </span>
 
                         <button
-                          onClick={() => increaseQty(item?.id)}
+                          onClick={() => dispatch(increaseQty(item))}
                           className="text-sm px-3  py-1 font-bold"
                         >
                           +
@@ -135,7 +139,7 @@ const CartPage = () => {
                           $ {Number((item?.price + 50).toFixed(2))}
                         </p>
                         <p className="text-gray-800 font-semibold text-sm">
-                          ${item?.price}
+                          ${item?.price.toFixed(2)}
                         </p>
                       </div>
                     </div>
@@ -146,7 +150,13 @@ const CartPage = () => {
 
 
                     <button
-                      onClick={() => removeItem(item)}
+                      onClick={() => {
+                        dispatch(removeToCart(item))
+                        dispatch(removeToLocalStore(item))
+                        if (cartItems.length === 1) {
+                          navigate("/")
+                        }
+                      }}
                       className="text-red-500 hover:text-red-700 text-sm font-medium flex items-center gap-1"
                     >
                       <Trash2 size={14} />

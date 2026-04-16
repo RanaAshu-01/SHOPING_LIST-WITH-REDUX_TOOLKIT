@@ -10,7 +10,8 @@ import { fetchLocation } from "../../redux/slices/getLocation";
 const Navbar = () => {
 
   const { t, i18n } = useTranslation();
-  const { searchTerm, setSearchTerm, cartItems, category, setCategory, setShowPopUp, user } = useContext(CartContext);
+  const { searchTerm, setSearchTerm, category, setCategory, setShowPopUp, user } = useContext(CartContext);
+  const cartItems = useSelector((state) => state.cart.cartItems)
   const navigate = useNavigate()
 
   const dispatch = useDispatch()

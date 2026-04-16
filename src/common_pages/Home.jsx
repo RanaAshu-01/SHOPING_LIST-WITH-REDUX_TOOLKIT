@@ -4,7 +4,10 @@ import { useContext, useEffect, useState } from "react";
 import { CartContext } from "../context/CartContext";
 import AutoScroll from "../componets/common/AutoScroll";
 import BannerSlider from "../componets/common/BannerSlider";
-import { log } from "firebase/firestore/lite/pipelines";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchProducts } from '../redux/slices/getProduct'
+import Loader from "../componets/common/Loader";
+
 
 
 const Home = () => {
@@ -13,14 +16,14 @@ const Home = () => {
   const [brands, setBrands] = useState([])
   const [priceRange, setsetPriceRange] = useState([])
   const [highAndLow, setHighAndLow] = useState("")
-  const { category, searchTerm, products } = useContext(CartContext)
-  const [shuffledData, setShuffledData] = useState([]);
-
+  const { category, searchTerm } = useContext(CartContext)
+  const products = useSelector((state) => state.products.items)
+  const dispatch = useDispatch()
 
   useEffect(() => {
-    const userShuffled = products.sort(() => 0.5 - Math.random());
-    setShuffledData(userShuffled)
-  }, [])
+    dispatch(fetchProducts())
+  }, [dispatch])
+
 
   const filteredUsers = products.filter((item) => {
 
@@ -83,14 +86,15 @@ const Home = () => {
     );
 
   }
+  
 
-
+  
 
 
 
   return (
     <>
-      <div >
+      {products ? (<div >
         <BannerSlider />
         <AutoScroll />
 
@@ -119,7 +123,7 @@ const Home = () => {
             <Filter setBrands={setBrands} brands={brands} setPriceRange={setsetPriceRange} setHighAndLow={setHighAndLow} highAndLow={highAndLow} priceRange={priceRange} />
           </div>
         </div>
-      </div>
+      </div>) : <Loader />}
     </>
   );
 };

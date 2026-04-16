@@ -1,17 +1,25 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { CartContext } from '../context/CartContext';
 import { Link } from 'react-router-dom';
 import { Flame } from 'lucide-react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchProducts } from '../redux/slices/getProduct';
+import { handleDeals } from '../redux/slices/cartItems';
 
 const Deals = () => {
-    const { data, handleDeals } = useContext(CartContext);
+    const products = useSelector((state) => state.products.items)
+    const dispatch = useDispatch();
 
-    function getRandomProducts(data, n) {
-        const shuffled = [...data].sort(() => 0.5 - Math.random());
+    useEffect(() => {
+        dispatch(fetchProducts())
+    }, [dispatch])
+
+    function getRandomProducts(products, n) {
+        const shuffled = [...products].sort(() => 0.5 - Math.random());
         return shuffled.slice(0, n);
     }
 
-    const deals = data ? getRandomProducts(data, 6) : [];
+    const deals = products ? getRandomProducts(products, 6) : [];
 
     return (
         <div className="bg-gray-100 py-12  px-6 mt-10 xl:mt-0">
@@ -19,7 +27,7 @@ const Deals = () => {
             <div className="max-w-7xl mx-auto mb-8 text-center">
                 <div className='flex items-center justify-center gap-3'>
                     <p className='text-orange-600 '>
-                        <Flame strokeWidth={3}/>
+                        <Flame strokeWidth={3} />
                     </p>
                     <h2 className="text-3xl sm:text-4xl font-bold text-gray-800">
                         Hot Deals
@@ -44,9 +52,9 @@ const Deals = () => {
                                 {/* Image */}
                                 <div className="w-full h-48 overflow-hidden">
                                     <img
-                                        src={deal.image}
+                                        src={deal.images[0]}
                                         alt={deal.title}
-                                        className="w-full h-full object-cover"
+                                        className="w-full h-full object-contain"
                                     />
                                 </div>
 
@@ -56,7 +64,7 @@ const Deals = () => {
                                         {deal.title}
                                     </h3>
                                     <p className="text-red-500 font-bold text-lg mt-1 line-through">
-                                        ${deal.price}
+                                        ${deal.price.toFixed(0)}
                                     </p>
                                     <p className="text-green-500 font-bold text-lg mt-1">
                                         ${discountedPrice.toFixed(2)}
@@ -71,12 +79,13 @@ const Deals = () => {
                                     <Link
                                         to="/cart"
                                         onClick={() => {
-                                            handleDeals({
+                                            dispatch(handleDeals({
                                                 id: deal.id,
-                                                image: deal.image,
+                                                image: deal.images[0],
                                                 title: deal.title,
-                                                price: discountedPrice, // correct discounted price
-                                            });
+                                                price: discountedPrice,
+                                                quantity: 1,
+                                            }))
                                         }}
                                         className="w-full px-4 py-2 bg-linear-to-r from-yellow-300 to-yellow-400 text-black font-semibold rounded-b-lg transition cursor-pointer"
                                     >
@@ -87,7 +96,7 @@ const Deals = () => {
                         );
                     })}
             </div>
-        </div>
+        </div >
     );
 };
 

@@ -8,6 +8,8 @@ import LoginAnimation from "../assets/animations/Sign up.json";
 import { Eye } from 'lucide-react';
 import Loader from '../componets/common/Loader';
 import SuccessPopup from '../componets/common/SuccessPopup';
+import Checked from '../componets/common/CheckedEmail&Phone';
+import ChekedPass from '../componets/common/ChekedPass';
 
 const SignUpPage = () => {
 
@@ -33,7 +35,7 @@ const SignUpPage = () => {
 
     const finalEmail = emailRegex.test(email)
     const finalPhone = phoneRegex.test(phone)
-    const finalPass = password.trim() === confirmPassword.trim() && password.length >=1 && confirmPassword.length >= 1 && passwordRegex.test(password,confirmPassword)
+    const finalPass = password.trim() === confirmPassword.trim() && password.length >= 1 && confirmPassword.length >= 1 && passwordRegex.test(password, confirmPassword)
 
     const handleSignup = async (e) => {
         e.preventDefault()
@@ -75,13 +77,11 @@ const SignUpPage = () => {
                 setLoader(true)
                 const user = userCredential.user;
 
-
-
                 await updateProfile(user, {
                     displayName: name
                 });
 
-                // 🔥 Firestore me full data save
+                //  Firestore me full data save
                 await setDoc(doc(db, "users", user.uid), {
                     name: cleanName,
                     email: cleanEmail,
@@ -155,19 +155,7 @@ const SignUpPage = () => {
                             />
 
                             {finalEmail && (
-                                <div className="absolute top-3 right-3 bg-green-800 text-white rounded-full p-1 animate-pop">
-                                    <svg width="10" height="10" viewBox="0 0 24 24">
-                                        <path
-                                            d="M5 13l4 4L19 7"
-                                            fill="none"
-                                            stroke="white"
-                                            strokeWidth="3"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            className="tick-path"
-                                        />
-                                    </svg>
-                                </div>
+                                <Checked />
                             )}
                         </div>
                     </div>
@@ -186,19 +174,7 @@ const SignUpPage = () => {
                             />
 
                             {finalPhone && (
-                                <div className="absolute top-3 right-3 bg-green-800 text-white rounded-full p-1 animate-pop">
-                                    <svg width="10" height="10" viewBox="0 0 24 24">
-                                        <path
-                                            d="M5 13l4 4L19 7"
-                                            fill="none"
-                                            stroke="white"
-                                            strokeWidth="3"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            className="tick-path"
-                                        />
-                                    </svg>
-                                </div>
+                                <Checked />
                             )}
                         </div>
                     </div>
@@ -216,34 +192,7 @@ const SignUpPage = () => {
 
                             />
 
-                            {finalPass && (
-                                <div className="absolute top-3 right-10 bg-green-800 text-white rounded-full p-1 animate-pop">
-                                    <svg width="10" height="10" viewBox="0 0 24 24">
-                                        <path
-                                            d="M5 13l4 4L19 7"
-                                            fill="none"
-                                            stroke="white"
-                                            strokeWidth="3"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            className="tick-path"
-                                        />
-                                    </svg>
-                                </div>
-                            )}
-
-                            <span className='absolute top-2 right-2 text-gray-700 cursor-pointer'
-                                onClick={() => {
-                                    if (showPassword === "password") {
-                                        setShowPassword("")
-                                    } else {
-                                        setShowPassword("password")
-                                    }
-
-                                }}
-                            >
-                                <Eye />
-                            </span>
+                
                         </div>
 
                     </div>
@@ -261,19 +210,7 @@ const SignUpPage = () => {
                             />
 
                             {finalPass && (
-                                <div className="absolute top-3 right-10 bg-green-800 text-white rounded-full p-1 animate-pop">
-                                    <svg width="10" height="10" viewBox="0 0 24 24">
-                                        <path
-                                            d="M5 13l4 4L19 7"
-                                            fill="none"
-                                            stroke="white"
-                                            strokeWidth="3"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            className="tick-path"
-                                        />
-                                    </svg>
-                                </div>
+                                <ChekedPass />
                             )}
 
                             <span className='absolute top-2 right-2 text-gray-700 cursor-pointer'

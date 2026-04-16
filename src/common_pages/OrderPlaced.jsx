@@ -1,11 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
+import { useSelector } from "react-redux";
 
 const OrderPlacedPage = () => {
 
   const navigate = useNavigate();
-  const { cartItems, handlePayment } = useContext(CartContext);
+  const { handlePayment } = useContext(CartContext);
+  const cartItems = useSelector((state) => state.cart.cartItems)
 
   // Total calculate
   const totalAmount = cartItems.reduce((acc, item) => {
@@ -34,7 +36,7 @@ const OrderPlacedPage = () => {
                 className="flex justify-between border-b py-2 text-sm"
               >
                 <span>{item.title}</span>
-                <span>₹{item.price*91}</span>
+                <span>₹{item.price * 91}</span>
               </div>
             ))
           )}
@@ -43,7 +45,7 @@ const OrderPlacedPage = () => {
         {/* Total */}
         <div className="flex justify-between font-semibold text-lg mt-2">
           <span>Total:</span>
-          <span>₹{totalAmount*91}</span>
+          <span>₹{totalAmount * 91}</span>
         </div>
 
         {/* Buttons */}
@@ -51,7 +53,7 @@ const OrderPlacedPage = () => {
 
           {/* Pay Now */}
           <button
-            onClick={() => handlePayment(totalAmount *91)}
+            onClick={() => handlePayment(totalAmount * 91)}
             className="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg font-semibold transition active:scale-95"
           >
             Pay Now 💳

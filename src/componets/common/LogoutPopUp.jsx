@@ -1,20 +1,23 @@
 import React, { useContext } from 'react'
 import { CartContext } from '../../context/CartContext'
-import { toast, Slide, Zoom, Bounce } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { clearCart } from '../../redux/slices/cartItems';
+
 
 const LogoutPopUp = () => {
 
-    const { showPopUp, setShowPopUp, setUser, setCartItems } = useContext(CartContext)
+    const { showPopUp, setShowPopUp, setUser } = useContext(CartContext)
+    const dispatch = useDispatch()
     const navigate = useNavigate();
 
 
     const handleLogout = () => {
         navigate("/")
         setUser(null)
-        setCartItems([])
-        localStorage.removeItem("cartItems")
+        dispatch(clearCart())
         localStorage.removeItem("user")
         setShowPopUp(false)
         toast.info(

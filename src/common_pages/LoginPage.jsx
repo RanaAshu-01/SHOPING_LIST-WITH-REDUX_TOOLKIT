@@ -7,8 +7,9 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../firebase";
-import { Eye, UserCheck } from "lucide-react";
-import { toast } from "react-toastify";
+import { Eye } from "lucide-react";
+import { playSound } from "../utils/AddToCartSound";
+import { loginToast } from "../utils/loginToast";
 
 
 
@@ -28,11 +29,6 @@ const LoginPage = () => {
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.(com|in|org|net)$/;
   const finalEmail = emailRegex.test(email);
-
-  const playSound = () => {
-    const audio = new Audio("/loginPopUp.mp3");
-    audio.play();
-  };
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -69,35 +65,13 @@ const LoginPage = () => {
 
         const userData = docSnap.data();
 
-        console.log("User Data:", userData);
-
-
         localStorage.setItem("user", JSON.stringify(userData));
 
         setUser(userData);
 
         navigate("/");
-        window.location.reload();
 
-        toast.success(
-          <div className="flex items-center gap-2">
-            <UserCheck size={18} />
-            <span>Welcome back, {userData.name}</span>
-          </div>, {
-          position: "top-right",
-          autoClose: 2000,
-          hideProgressBar: true,
-          closeButton: false,
-          style: {
-            background: "linear-gradient(135deg, #667eea, #764ba2)",
-            color: "#fff",
-            borderRadius: "12px",
-            padding: "12px 16px",
-            fontSize: "14px",
-            fontWeight: "500"
-          }
-        });
-
+        loginToast(userData)
         playSound()
 
       } else {
@@ -127,7 +101,7 @@ const LoginPage = () => {
 
       <div className="min-h-screen bg-gray-100 flex flex-col sm:flex-row items-center justify-center p-4 gap-8 mt-10 xl:mt-0">
 
-        {/* Animation */}
+        
         <div className="flex justify-center w-full sm:w-1/2">
           <Lottie
             animationData={LoginAnimation}
